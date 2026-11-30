@@ -6,6 +6,45 @@ This feature enables users to submit shipment orders. Users are required to fill
 
 `POST https://api.easyparcel.com/shipment/submit_orders`
 
+<h2 id="submit-order-idempotency-2025-06">Avoiding duplicate orders (Idempotency-Key)</h2>
+
+> Send the key as a request header:
+
+```shell
+Idempotency-Key: 3f0e6a52-1b7c-4d8e-9a2f-000000000000
+```
+
+A timeout or dropped connection can leave you unsure whether a Submit Orders request went through. Sending it again without a key can create, and charge for, the same orders twice. To retry safely, send an idempotency key.
+
+- Send a unique value for each new submission in the `Idempotency-Key` header, for example a UUID or your own order ID. You can send it as `idempotency_key` in the request body instead. If you send both, the header is used.
+- If a request times out or the connection drops, retry with the **same key and the same request body**.
+- The key is optional. Without one, every request is processed as a new submission.
+- A key can be up to 255 characters. Keys are kept separately for each app, shipping account and API version, so they never clash with another integration's keys.
+- A key is remembered for **24 hours** after its request finishes. After that, the same key starts a new submission.
+- A retry still counts towards your [rate limit](#rate-limits).
+
+| When you retry with the same key | What you get |
+|---|---|
+| The first request created at least one shipment | The first request's response again, with the same order and shipment numbers. Nothing new is created or charged. |
+| The first request created no shipments, for example every shipment failed validation | The request is processed again as a new submission, so you can fix the cause and retry with the same key. |
+| The first request is still being processed | `status_code` 409, `Duplicate Request`. Wait a few seconds, then retry with the same key to get the result. |
+| The request body is different from the first request | `status_code` 409, `Duplicate Request`. Use a new key for a different submission. |
+
+If only some shipments in a request succeed, a retry with the same key returns that same result. To submit the failed shipments again, send them in a new request with a new key.
+
+> Refusal while the first request is still being processed:
+
+```json
+{
+    "status_code": 409,
+    "request_id": "1764460800000.00000000-0000-0000-0000-000000000000",
+    "message": "Duplicate Request",
+    "data": "A request with this idempotency key is still being processed. Retry with the same key to collect the result."
+}
+```
+
+A refusal is sent with HTTP status 200, like this API's other answers, so check `status_code` in the response body. When the body differs from the first request, `data` reads: "This idempotency key was already used with a different request body."
+
 
 <h2 id="submit-order-request-2025-06">Submit Order Request</h2>
 
@@ -88,6 +127,7 @@ This feature enables users to submit shipment orders. Users are required to fill
 | Parameter | Type    | Required | Description              |
 |-----------|---------|----------|--------------------------|
 | shipment  | array   | Yes      | Array of shipment orders |
+| idempotency_key | string(255) | No | Lets you retry a request without creating duplicate orders. Prefer the `Idempotency-Key` header. See [Avoiding duplicate orders](#submit-order-idempotency-2025-06). |
 
 ### Shipment Object
 
