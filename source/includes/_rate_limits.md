@@ -160,6 +160,18 @@ These are counted by request and are the same for Live, Not topped up and Sandbo
 | Malaysia e-invoice submit | `/einvoice/malaysia/submit` | 120 | 100 invoices |
 | Malaysia e-invoice verify access | `/einvoice/malaysia/verify_access` | 120 | — |
 
+<h3 id="rate-limits-imported-orders">Imported Orders endpoints</h3>
+
+These are counted by request, with no per-day limit and no combined limit per login. Unlike the endpoints above, Live accounts get a higher limit.
+
+| Endpoint | Path | Live | Not topped up | Sandbox | Most items per request |
+|---|---|---|---|---|---|
+| Imported orders create | `/imported_orders/create` | 60 requests / min | 30 requests / min | 30 requests / min | 50 orders, 1,000 items |
+| Imported orders update | `/imported_orders/update` | 60 requests / min | 30 requests / min | 30 requests / min | 50 orders, 1,000 items |
+| Imported orders tracking | `/imported_orders/tracking` | 60 requests / min | 30 requests / min | 30 requests / min | 50 references |
+| Imported orders list | `/imported_orders/list` | 60 requests / min | 30 requests / min | 30 requests / min | — |
+| Imported orders stores | `/imported_orders/stores` | 30 requests / min | 30 requests / min | 30 requests / min | — |
+
 **Need more?** If your integration genuinely needs a higher limit, contact EasyParcel support with your account ID and the endpoint. Limits can be raised for a single account.
 
 <h2 id="rate-limits-headers">Reading the response headers</h2>
