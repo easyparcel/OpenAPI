@@ -63,6 +63,7 @@ Every payload carries a `topic` field with the code below, so one endpoint can r
 | 3 | Tracking Status Update | `shipment.tracking.update` | Triggered when package tracking status is updated |
 | 4 | Shipment Created | `shipment.create` | Triggered when a new shipment is created |
 | 5 | Ondemand Order Status Update | `ondemand.status.update` | Triggered when an on-demand order status changes |
+| 6 | Imported Order Fulfilled (orders sent by this app) | `imported_order.fulfilled` | Triggered when an order your app sent to Imported Orders is booked and paid. See [Webhook: imported_order.fulfilled](#imported-orders-webhook-2026-09) for when it is sent and its payload |
 
 <h2 id="webhook-sample-payload-2026-09">Webhook Sample Payloads</h2>
 
