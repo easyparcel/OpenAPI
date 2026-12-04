@@ -99,7 +99,8 @@ This endpoint allows users to retrieve detailed information about a specific shi
                 "country": "MY",
                 "address1": "456 High St",
                 "address2": "Floor 2",
-                "city": "Bayan Lepas"
+                "city": "Bayan Lepas",
+                "tax_id": null
             },
             "pricing": {
                 "currency_code": "MYR",
@@ -212,6 +213,7 @@ This endpoint allows users to retrieve detailed information about a specific shi
 | address1            | string    | First line of the receiver's address        |
 | address2            | string    | Second line of the receiver's address       |
 | city                | string    | City/town of the receiver                   |
+| tax_id              | string    | Receiver's tax ID or customs code, e.g. the Korea PCCC (null if none). All but the last 4 characters are hidden (e.g. `*********9012`) unless your app has access to full receiver details |
 
 ### Pricing Object
 
