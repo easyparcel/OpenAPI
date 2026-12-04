@@ -200,7 +200,8 @@ byoc_no_timeout | boolean | false | Top-level request flag (sibling of `shipment
                         ],
                         "is_pickup": true,
                         "is_dropoff": false,
-                        "is_deliver_to_point": false
+                        "is_deliver_to_point": false,
+                        "receiver_tax_id_required": false
                     },
                     "pricing": {
                         "currency": "MYR",
@@ -321,6 +322,7 @@ service_tag | array | Service categorization tags
 is_pickup | boolean | True if pickup service is provided
 is_dropoff | boolean | True if dropoff service is provided
 is_deliver_to_point | boolean | True if the service delivers to a pickup point where the receiver collects the parcel. The booking then needs `receiver.point_code` (see [Pickup Points](#pickup-points-2026-09))
+receiver_tax_id_required | boolean | True if the courier needs the receiver's tax ID on this route, e.g. the Korea PCCC for TracX Logis to South Korea. The booking then needs `receiver.tax_id` (see [Receiver tax ID](#submit-order-receiver-tax-id-2026-09))
 
 ### Pricing Information
 

@@ -260,6 +260,7 @@ A refusal is sent with HTTP status 200, like this API's other answers, so check 
 | country_code                     | string(2) | Yes      | The destination country of the parcel    | Example: "MY"                                             |
 | point_code                       | string    | No       | Pickup point where the receiver will collect the parcel | Required for deliver-to-point services (`is_deliver_to_point: true` in quotations). Use a `point_id` from [Pickup Points](#pickup-points-2026-09). If it is missing for such a service, the shipment fails with "Pickup point is required for this deliver-to-point service." |
 | eori_acknowledged                | boolean   | No       | Acknowledge the risk of submitting a shipment to a European country without a valid EORI number. | For EasyParcel Business accounts, shipments to Europe require a valid EORI number to be configured in the Business Profile. Set this to true to acknowledge the risk and proceed with order submission without an EORI number provided   |
+| tax_id                           | string    | No       | Receiver's tax ID or customs code         | Required where the courier asks for it (`receiver_tax_id_required: true` in quotations), e.g. the Korea PCCC for TracX Logis. See [Receiver tax ID](#submit-order-receiver-tax-id-2026-09) |
 
 <h3 id="submit-order-feature-2026-09">Feature</h3>
 
@@ -334,6 +335,28 @@ For a service that delivers to a pickup point (`is_deliver_to_point: true` in qu
     "point_code": "EP-CB0A1B2"
 }
 ```
+
+<h3 id="submit-order-receiver-tax-id-2026-09">Receiver tax ID (Korea PCCC)</h3>
+
+Some couriers need the receiver's tax ID or customs code to clear an international shipment. Send it as `receiver.tax_id`. A quotation tells you when a service needs it: `receiver_tax_id_required: true` (see [Quotation Response](#quotation-response-2026-09)).
+
+| Courier | Route | What to send | Format |
+|---------|-------|--------------|--------|
+| TracX Logis (including BYOC TracX Logis) | Any other country to South Korea (`KR`) | The receiver's Personal Customs Clearance Code (PCCC), issued by Korea Customs | The letter `P` followed by 12 digits, e.g. `P123456789012`. Spaces, dashes and lower case are accepted and removed: `p 1234-5678-9012` is saved as `P123456789012`. |
+| UPS | Malaysia (`MY`) to Vietnam (`VN`) | The receiver's tax ID | Up to 20 characters |
+
+```json
+"receiver": {
+    "name": "Jane Smith",
+    "country_code": "KR",
+    "tax_id": "P123456789012"
+}
+```
+
+- If it is missing where it is required, the shipment fails, for example with "Receiver PCCC is required for TRACX LOGIS shipments to KR."
+- A PCCC in another format fails with "PCCC must be the letter P followed by 12 digits (e.g. P123456789012)."
+- Elsewhere the field is optional (up to 100 characters) and is passed to couriers that use one. A shipment within one country never needs it.
+- The saved value is returned as `receiver.tax_id` in the response and in [Shipment Details](#shipment-details-2026-09).
 
 <h3 id="submit-order-items-2026-09">Items</h3>
 
@@ -429,7 +452,8 @@ For a service that delivers to a pickup point (`is_deliver_to_point: true` in qu
                         "city": "Bayan Lepas",
                         "subdivision_code": "MY-07",
                         "postcode": "11950",
-                        "country_code": "MY"
+                        "country_code": "MY",
+                        "tax_id": null
                     },
                     "shipment_items": [
                         {
@@ -562,7 +586,8 @@ For a service that delivers to a pickup point (`is_deliver_to_point: true` in qu
                         "city": "Bayan Lepas",
                         "subdivision_code": "MY-07",
                         "postcode": "11950",
-                        "country_code": "MY"
+                        "country_code": "MY",
+                        "tax_id": null
                     },
                     "shipment_items": [
                         {
@@ -702,7 +727,7 @@ For a service that delivers to a pickup point (`is_deliver_to_point: true` in qu
 | width               | double    | Width of the shipment                     |
 | pricing_breakdown   | object    | Detailed pricing breakdown                |
 | sender              | object    | Sender details                            |
-| receiver            | object    | Receiver details                          |
+| receiver            | object    | Receiver details, including `tax_id` as saved (null if none) |
 | shipment_items      | array     | Items in the shipment                     |
 | features            | object    | Enabled features details                  |
 
@@ -821,7 +846,8 @@ For failed requests, the response includes error details:
                         "city": "Bayan Lepas",
                         "subdivision_code": "MY-07",
                         "postcode": "11950",
-                        "country_code": "MY"
+                        "country_code": "MY",
+                        "tax_id": null
                     },
                     "shipment_items": [
                         {
@@ -930,7 +956,8 @@ For failed requests, the response includes error details:
                         "city": "",
                         "subdivision_code": "",
                         "postcode": "",
-                        "country_code": "MY"
+                        "country_code": "MY",
+                        "tax_id": null
                     },
                     "shipment_items": [
                         {
