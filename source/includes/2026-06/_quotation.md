@@ -62,6 +62,7 @@ The API expects the Oauth 2.0 to be included in all API requests to the server i
         "country": "MY"
       },
       "parcel_value": 50,
+      "parcel_value_currency_code": "MYR",
       "weight": 1.5,
       "width": 5,
       "length": 5,
@@ -120,7 +121,8 @@ weight | double(8,2) | true | Parcel weight in KG
 width | double(8,2) | false | Parcel width in CM
 height | double(8,2) | false | Parcel height in CM
 length | double(8,2) | false | Parcel length in CM
-parcel_value | double(8,2) | false | Parcel value in account currency
+parcel_value | double(8,2) | false | Parcel value, in the currency given by `parcel_value_currency_code` (the account currency when that is omitted)
+parcel_value_currency_code | string(3) | false | ISO 4217 currency code of `parcel_value`, e.g. `USD`. Defaults to the account currency. Send it when the value is in another currency, such as an order priced in USD on a MYR account, so DDP duty and tax are worked out on the value converted to the account currency. An unknown code fails that shipment item with `parcel_value_currency_code must be a valid ISO 4217 currency code.`
 
 <aside class="notice">
 The request uses nested objects for sender and receiver information.
