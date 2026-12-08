@@ -285,6 +285,7 @@ A refusal is sent with HTTP status 200, like this API's other answers, so check 
 | value           | double(8,2) | Yes      | Value of the item                        | -                             |
 | quantity        | int         | Yes      | The item quantity                        | -                             |
 | hs_code         | string      | No       | Standardized numerical method of classifying traded products, used by customs authorities worldwide to identify goods, apply correct taxes, and ensure legal compliance for cross-border shipments                        | Example: "0101.21.00"                     |
+| country_of_origin | string(2) | No     | Country where the item was made (manufactured) | 2-letter country code (ISO 3166-1 alpha-2). Example: "CN". Required on every item for FedEx and UPS shipments to the EU: without it the shipment is refused. When omitted for other shipments, the sender's country is generally used. |
 
 <h2 id="submit-order-response-2026-03">Sumbit Order Response</h2>
 

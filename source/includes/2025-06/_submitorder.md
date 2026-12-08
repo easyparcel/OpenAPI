@@ -219,6 +219,7 @@ A refusal is sent with HTTP status 200, like this API's other answers, so check 
 | currency_code   | string(3)   | Yes      | The currency code of the item value      | Example: "MYR"                |
 | value           | double(8,2) | Yes      | Value of the item                        | -                             |
 | quantity        | int         | Yes      | The item quantity                        | -                             |
+| country_of_origin | string(2) | No     | Country where the item was made (manufactured) | 2-letter country code (ISO 3166-1 alpha-2). Example: "CN". Required on every item for FedEx and UPS shipments to the EU: without it the shipment is refused. When omitted for other shipments, the sender's country is generally used. |
 
 
 
