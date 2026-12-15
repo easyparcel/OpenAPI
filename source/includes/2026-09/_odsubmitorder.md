@@ -91,7 +91,7 @@ This guide explains how to submit an on-demand shipment order with and without a
 | schedule\_pickup\_date                                    | string  | Optional | Date of pickup (YYYY-MM-DD)                    |
 | schedule\_pickup\_time                                    | string  | Optional | Time of pickup (HH\:MM\:SS)                    |
 | time\_zone                                                | string  | Optional | Time zone of the pickup schedule               |
-| metadata                                                  | object  | Yes      | Additional metadata, e.g. quotationId          |
+| metadata                                                  | object  | Optional | Additional metadata, e.g. quotationId          |
 | waypoint                                                  | array   | Yes      | Array of pickup and dropoff points             |
 | waypoint\[\*].point                                       | numeric | Yes      | Sequence index (e.g., 0 = pickup, 1 = dropoff) |
 | waypoint\[\*].type                                        | string  | Yes      | Type of stop; must be "pickup" or "dropoff"    |
