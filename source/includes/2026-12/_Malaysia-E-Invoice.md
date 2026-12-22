@@ -166,8 +166,84 @@ Content-Type: application/json
 | postcode         | string | Yes      | Postal code. |
 | state_code       | string | Yes      | State code (2-digit, e.g. "07" for Penang). |
 | bulk             | array  | Yes      | Array of invoice objects (see below). |
+| buyer            | object | No       | Buyer (customer) details. Omit to issue the invoice to General Public (see [Buyer object](#Buyer-Malaysia-E-invoice-2026-12)). |
 
 
+
+<h3 id="Buyer-Malaysia-E-invoice-2026-12">Buyer object (optional)</h3>
+
+By default, every invoice is issued to **General Public** (consolidated buyer, TIN `EI00000000010`). To issue invoices to a specific buyer, send a `buyer` object. It applies to every invoice in the `bulk` array of that request, so send one request per buyer.
+
+When `buyer` is present, all required fields below must be provided.
+
+| Field          | Type   | Required | Description |
+|----------------|--------|----------|-------------|
+| tin_no         | string | Yes      | Buyer's Tax Identification Number. |
+| id_no          | string | Yes      | Document number corresponding to `id_type`. |
+| id_type        | string | Yes      | Identity document type. Must be one of: `NRIC`, `PASSPORT`, `BRN`, `ARMY`. |
+| name           | string | Yes      | Buyer's registered name. |
+| phone          | string | Yes      | Buyer's contact phone. |
+| address_line_1 | string | Yes      | Buyer's address line 1. |
+| city           | string | Yes      | City name. |
+| postcode       | string | Yes      | Postal code. |
+| state_code     | string | Yes      | State code (2-digit, e.g. "07" for Penang). See [State Codes Reference](#Reference-Malaysia-E-invoice-2026-12). |
+| sst_no         | string | No       | Buyer's Sales and Service Tax number. Defaults to `NA`. |
+
+### Example request with buyer
+
+```json
+{
+    "tin_no": "IG12345678901",
+    "id_no": "123456789",
+    "id_type": "BRN",
+    "company_name": "ABC Sdn. Bhd.",
+    "company_phone": "+60123456789",
+    "msic_code": "63120",
+    "business_nature": "OPERATING A WEB-BASED PARCEL CONSOLIDATOR",
+    "address_line_1": "1-10-05, Suntech @ Penang Cybercity",
+    "city": "Pulau Pinang",
+    "postcode": "11950",
+    "state_code": "07",
+    "buyer": {
+        "tin_no": "C2584563200",
+        "id_no": "201901000001",
+        "id_type": "BRN",
+        "name": "XYZ Trading Sdn. Bhd.",
+        "phone": "+60312345678",
+        "address_line_1": "12, Jalan Ampang",
+        "city": "Kuala Lumpur",
+        "postcode": "50450",
+        "state_code": "14"
+    },
+    "bulk": [
+        {
+            "invoice_no": "EI-2601-ZZHKB",
+            "invoice_issue_date": "2024-01-15",
+            "invoice_issue_time": "06:30:00",
+            "order_currency": "MYR",
+            "items": [
+                {
+                    "description": "Shipping Services - Order #12345",
+                    "quantity": 1,
+                    "amount": 100.00,
+                    "tax_amount": 6.00
+                }
+            ]
+        }
+    ]
+}
+```
+
+If any required buyer field is missing or empty, the request is rejected and no invoice is submitted:
+
+```json
+{
+    "status_code": 400,
+    "request_id": "1234567890.uuid",
+    "message": "Invalid input Error",
+    "data": ["Please fill all the required buyer data (name,postcode)."]
+}
+```
 
 ### Bulk array item (each invoice)
 
