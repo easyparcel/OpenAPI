@@ -13,19 +13,19 @@ A scope is one permission your app holds on a connected EasyParcel account, such
 
 <h2 id="scopes-table">Scopes and endpoints</h2>
 
-| Scope | Area | Consent page line | Endpoints |
-|---|---|---|---|
-| `account:info` | Account | See your account details | `GET /account/get_account_information`<br>`GET /account/list_accounts`<br>`GET /organization/list`<br>`GET /organization/access` |
-| `account:switch` | Account | Use this app on your other accounts where it is installed | `POST /account/switch_token` |
-| `wallet:balance` | Wallet | See your wallet balance | `GET /wallet`<br>`GET /wallet/free_credit` |
-| `wallet:spend` | Wallet | Pay from your wallet | Only together with `shipment:write`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
-| `rate:read` | Rates | See your shipping rates and coupons | `POST /shipment/quotations`<br>`GET /shipment/get_coupon_list`<br>`POST /shipment/get_coupon_discount`<br>`POST /insurance_quotations`<br>`POST /shipment/insurance_quotations`<br>`POST /ondemand/quotation`<br>`GET /ondemand/get_coupon_list` |
-| `shipment:read` | Shipments | See your shipments, tracking and labels | `POST /shipment/list`<br>`POST /shipment/details`<br>`POST /shipment/tracking_status`<br>`GET /shipment/bulk_awbs`<br>`POST /ondemand/list`<br>`POST /ondemand/details` |
-| `shipment:write` | Shipments | Book and cancel shipments | `POST /shipment/cancel`<br>`POST /ondemand/cancel`<br>Together with `wallet:spend`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
-| `imported_order:read` | Imported Orders | See the orders this app sent | `POST /imported_orders/tracking`<br>`GET /imported_orders/stores`<br>`POST /imported_orders/list` |
-| `imported_order:write` | Imported Orders | Add and update orders | `POST /imported_orders/create`<br>`POST /imported_orders/update` |
-| `address_book:read` | Address book | See your saved receiver addresses | `GET /address/search` |
-| `einvoice:write` | E-invoice | Submit Malaysia e-invoices to LHDN | `POST /einvoice/malaysia/submit`<br>`POST /einvoice/malaysia/verify_access`<br>App-level: see [E-invoice](#scopes-einvoice). |
+| Scope | Consent page | Endpoints |
+|---|---|---|
+| `account:info` | **Account**<br>See your account details | `GET /account/get_account_information`<br>`GET /account/list_accounts`<br>`GET /organization/list`<br>`GET /organization/access` |
+| `account:switch` | **Account**<br>Use this app on your other accounts where it is installed | `POST /account/switch_token` |
+| `wallet:balance` | **Wallet**<br>See your wallet balance | `GET /wallet`<br>`GET /wallet/free_credit` |
+| `wallet:spend` | **Wallet**<br>Pay from your wallet | Only together with `shipment:write`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
+| `rate:read` | **Rates**<br>See your shipping rates and coupons | `POST /shipment/quotations`<br>`GET /shipment/get_coupon_list`<br>`POST /shipment/get_coupon_discount`<br>`POST /insurance_quotations`<br>`POST /shipment/insurance_quotations`<br>`POST /ondemand/quotation`<br>`GET /ondemand/get_coupon_list` |
+| `shipment:read` | **Shipments**<br>See your shipments, tracking and labels | `POST /shipment/list`<br>`POST /shipment/details`<br>`POST /shipment/tracking_status`<br>`GET /shipment/bulk_awbs`<br>`POST /ondemand/list`<br>`POST /ondemand/details` |
+| `shipment:write` | **Shipments**<br>Book and cancel shipments | `POST /shipment/cancel`<br>`POST /ondemand/cancel`<br>Together with `wallet:spend`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
+| `imported_order:read` | **Imported Orders**<br>See the orders this app sent | `POST /imported_orders/tracking`<br>`GET /imported_orders/stores`<br>`POST /imported_orders/list` |
+| `imported_order:write` | **Imported Orders**<br>Add and update orders | `POST /imported_orders/create`<br>`POST /imported_orders/update` |
+| `address_book:read` | **Address book**<br>See your saved receiver addresses | `GET /address/search` |
+| `einvoice:write` | **E-invoice**<br>Submit Malaysia e-invoices to LHDN | `POST /einvoice/malaysia/submit`<br>`POST /einvoice/malaysia/verify_access`<br>App-level: see [E-invoice](#scopes-einvoice). |
 
 <h3 id="scopes-reference-data">Reference data</h3>
 
@@ -91,7 +91,7 @@ What the login gets:
 | Your app's permissions | No `scope` | With `scope` |
 |---|---|---|
 | **Chosen** | The scopes you chose | Exactly the values sent, if every one is among the scopes you chose. Anything else: `invalid_scope`. |
-| **Full access**, saved in the Developer Hub | Full access | Only scopes from the table above, each one your app covers: exactly those.<br>No scope from the table above (only Full access names or other words): ignored, so the login gets Full access.<br>Anything else, such as a scope from the table above sent with a Full access name, or a value in the wrong case such as `Shipment:Read`: `invalid_scope`. |
+| **Full access**, saved in the Developer Hub | Full access | Only scopes from the table above, all covered by your app: exactly those.<br>No scope from the table above: ignored. The login gets Full access.<br>Anything else, such as a scope from the table above mixed with a Full access name, or `Shipment:Read` in the wrong case: `invalid_scope`. |
 | **Not saved yet** (an app created before scopes) | Full access | Ignored. The login gets Full access. |
 
 **`invalid_scope`.** The login is refused and nothing is granted. The user is sent back to your `redirect_uri` with `error=invalid_scope` and your `state`. If the `redirect_uri` is not one registered for your app, the error is shown on the EasyParcel page instead.
