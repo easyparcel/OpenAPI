@@ -23,7 +23,7 @@ These endpoints let you send orders from your own system (a custom website, ERP 
 
 Imported Orders lists `pending_fulfillment` orders as ready to ship, so send new orders with that `platform_status`. To change it later — for example to `fulfilled` once tracking shows a booking, or `cancelled` when your customer cancels — call update with the same `reference` and the new `platform_status`; only the fields you send change.
 
-**Before you start.** Every endpoint needs the `account:read` and `wallet:read` scopes, and create and update also need `order:write`. The EasyParcel user who connected the app must have a verified phone number, like every other Open API call. For the number of calls allowed, see [Rate limits](#rate-limits-imported-orders).
+**Before you start.** Your app needs `imported_order:write` for create and update, and `imported_order:read` for tracking, stores and list (see [Scopes](#scopes)). With [Full access](#scopes-full-access), every endpoint needs `account:read` and `wallet:read`, and create and update also need `order:write`. The EasyParcel user who connected the app must have a verified phone number, like every other Open API call. For the number of calls allowed, see [Rate limits](#rate-limits-imported-orders).
 
 <h2 id="http-request-imported-orders-create-2026-09">HTTP Request (Create)</h2>
 
@@ -390,6 +390,7 @@ Subscribe in the Developer Hub (your app → **Webhooks** → topic **Imported O
 - One event per booking. If the order is cancelled and booked again, you receive another event with the new shipment.
 - Not sent for a booking cancelled within the minute or so before we send, nor for bookings paid more than 7 days earlier.
 - Later delivery progress is not pushed: read it with **Tracking** or **List**.
+- If your app chose its permissions, it needs `imported_order:read` to subscribe. Events are not sent for an account whose last connection didn't approve `imported_order:read`.
 - `platform_status` is not changed for you. Once you have recorded the shipment, change it with **Update** if you want, e.g. to `fulfilled`.
 
 **Delivery.** We send within about two minutes of the booking being paid. Reply with HTTP `200` within 3 seconds; any other status code (including `201` or `204`) or a timeout is treated as a failure and retried up to 3 more times, 5, 5 and 10 minutes apart. You can see each call and resend it in the Developer Hub. The same event can arrive more than once: keep the `event_id` of events you have processed and ignore repeats.
@@ -442,5 +443,6 @@ These refuse the whole request. Problems with a single order come back in that o
 | 400 | `INVALID_PAYLOAD` | The request as a whole is invalid: no `orders` / `references`, no `store.url` on create or update, no `store_url` on tracking, a `store_urls` that is not a list of URLs, a malformed `store`, or a list filter out of range (`limit` above 100, an unknown `platform_status`, a date without an offset, `created_from` after `created_to`, a stale `cursor`). |
 | 401 | — | Missing or invalid access token. |
 | 403 | `PHONE_NUMBER_UNVERIFIED` | The connected EasyParcel user has not verified their phone number. |
+| 403 | `SCOPE_INSUFFICIENT` | The token doesn't hold the scope this endpoint needs: `imported_order:write` or `imported_order:read`. A Full access token gets `Unauthorized Access` instead. See [When a call is refused](#scopes-403). |
 | 429 | `RATE_LIMITED` / `ENDPOINT_BLOCKED` | Rate limit reached (wait for the `Retry-After` header), or the endpoint is blocked for your account. See [Rate limits](#rate-limits-imported-orders). |
 | 500 | `INTERNAL_ERROR` | An error on our side. Retry later; if it keeps failing, contact support with the `request_id`. |
