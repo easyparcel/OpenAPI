@@ -49,6 +49,7 @@ Request:
 | client_id                | string   | Yes          | client_id of your application                                                                                                 | -       |
 | redirect_uri             | string   | Yes          | The URL to which the client was redirected from the authorization server. The url of your app to redirect to                  | -       |
 | state                    | string   | Optional     | Generate and pass a unique string that helps ensure the response comes from the same client request, preventing CSRF attacks. | -       |
+| scope                    | string   | Optional     | The scopes this login asks for, separated by spaces or commas, for example `shipment:read imported_order:read`. Leave it out to get all of your app's permissions. It can only ask for fewer: a value outside your app's permissions refuses the login with `invalid_scope`. Ignored until your app's permissions are saved in the Developer Hub. | See [Scopes](#scopes-login) |
 
 2.) Will be prompt to login (these below steps are to authorize linking the application to your easyparcel account)
 
@@ -84,6 +85,7 @@ https://your-callback-url/callback?code=(code that requires to regenerate access
 | -------------------- | ------ | ----------------------------------------------------------------------------------------------------------- | ------- |
 | code                 | string | The authorization code to pass to Oauth to get the access token.                                          | -       |
 | state                | string | A unique string that helps ensure the response comes from the same client request, preventing CSRF attacks. | -       |
+| error                | string | Sent instead of `code` when the login is refused. `invalid_scope`: the `scope` asked for something outside your app's permissions, and nothing was granted. | See [Scopes](#scopes-login) |
 
 4.) Pass the below params to get access token url or refresh access token url
 ```
@@ -124,6 +126,7 @@ Use encoded value and pass back into Basic<br>
 	"refresh_token": "Your refresh token",
 	"refresh_token_expires_in": 31557600,
 	"refresh_token_expires_at": "2025-12-12T09:03:23.013Z",
+	"scope": ["shipment:read", "imported_order:read"],
 	
 	"app": {
 	"client_id": "your client-id",
@@ -142,6 +145,7 @@ Use encoded value and pass back into Basic<br>
 | refresh_token            | string    | The new Refresh token for the next refresh (Depends if requested on Oauth/token) | -                    |
 | refresh_token_expires_in | int       | The refresh token life span in seconds                                             | -                    |
 | refresh_token_expires_at | date time | The refresh token expiry date                                                      | -                    |
+| scope                    | array     | The scopes this access token holds. A Full access token holds the Full access scope names. | Refer to [Scopes](#scopes) |
 | app                      | array     | informations regarding your applications                                           | Refer to [App](#App) |
 
 ### App
