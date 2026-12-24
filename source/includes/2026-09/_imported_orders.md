@@ -23,7 +23,7 @@ These endpoints let you send orders from your own system (a custom website, ERP 
 
 Imported Orders lists `pending_fulfillment` orders as ready to ship, so send new orders with that `platform_status`. To change it later — for example to `fulfilled` once tracking shows a booking, or `cancelled` when your customer cancels — call update with the same `reference` and the new `platform_status`; only the fields you send change.
 
-**Before you start.** Your app needs `imported_order:write` for create and update, and `imported_order:read` for tracking, stores and list (see [Scopes](#scopes)). With [Full access](#scopes-full-access), every endpoint needs `account:read` and `wallet:read`, and create and update also need `order:write`. The EasyParcel user who connected the app must have a verified phone number, like every other Open API call. For the number of calls allowed, see [Rate limits](#rate-limits-imported-orders).
+**Before you start.** With chosen [scopes](#scopes), create and update need `imported_order:write`, and tracking, stores and list need `imported_order:read`. With [Full access](#scopes-full-access), every endpoint needs `account:read` and `wallet:read`, and create and update also need `order:write`. The EasyParcel user who connected the app must have a verified phone number, like every other Open API call. For the number of calls allowed, see [Rate limits](#rate-limits-imported-orders).
 
 <h2 id="http-request-imported-orders-create-2026-09">HTTP Request (Create)</h2>
 
