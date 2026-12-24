@@ -16,6 +16,7 @@ includes:
   - 2026-12/_environment_diff.md
   - 2026-12/_sandbox.md
   - 2026-12/_authentication.md
+  - scopes.md
   - 2026-12/_postman.md
   - 2026-12/_features.md
   - rate_limits.md
