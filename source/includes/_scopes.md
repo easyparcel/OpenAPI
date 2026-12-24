@@ -39,7 +39,7 @@ A token with at least one of the scopes above can also call these. They hold no 
 |---|---|
 | `shipment:write` and `wallet:spend` | Book, pay and cancel |
 | `shipment:write` only | Cancel only. Booking is refused. |
-| `wallet:spend` only | Nothing. It opens no endpoint on its own. |
+| `wallet:spend` only | Only [reference data](#scopes-reference-data). |
 
 <h3 id="scopes-common-setups">Common setups</h3>
 
@@ -52,7 +52,7 @@ A token with at least one of the scopes above can also call these. They hold no 
 
 <h2 id="scopes-full-access">Full access</h2>
 
-**Full access** is the access every app had before scopes. A Full access token holds these scope names:
+**Full access** is the access every app had before scopes. A Full access token holds the app's original scope names, usually all eight of these:
 
 `profile:read` `profile:write` `account:read` `account:write` `wallet:read` `wallet:write` `order:read` `order:write`
 
