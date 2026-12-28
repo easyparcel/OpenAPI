@@ -15,23 +15,23 @@ A scope is one permission your app holds on a connected EasyParcel account, such
 
 | Scope | Consent page | Endpoints |
 |---|---|---|
-| `account:info` | **Account**<br>See your account details | `GET /account/get_account_information`<br>`GET /account/list_accounts`<br>`GET /organization/list`<br>`GET /organization/access` |
-| `account:switch` | **Account**<br>Use this app on your other accounts where it is installed | `POST /account/switch_token` |
-| `wallet:balance` | **Wallet**<br>See your wallet balance | `GET /wallet`<br>`GET /wallet/free_credit` |
-| `wallet:spend` | **Wallet**<br>Pay from your wallet | Only together with `shipment:write`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
-| `rate:read` | **Rates**<br>See your shipping rates and coupons | `POST /shipment/quotations`<br>`GET /shipment/get_coupon_list`<br>`POST /shipment/get_coupon_discount`<br>`POST /insurance_quotations`<br>`POST /shipment/insurance_quotations`<br>`POST /ondemand/quotation`<br>`GET /ondemand/get_coupon_list` |
-| `shipment:read` | **Shipments**<br>See your shipments, tracking and labels | `POST /shipment/list`<br>`POST /shipment/details`<br>`POST /shipment/tracking_status`<br>`GET /shipment/bulk_awbs`<br>`POST /ondemand/list`<br>`POST /ondemand/details` |
-| `shipment:write` | **Shipments**<br>Book and cancel shipments | `POST /shipment/cancel`<br>`POST /ondemand/cancel`<br>Together with `wallet:spend`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order`<br>`POST /ondemand/priority_fee` |
+| `account:info` | **Account**<br>See your account details | `GET /account/get_account_information` |
+| `account:switch` | **Account**<br>Use this app on your other accounts where it is installed | — |
+| `wallet:balance` | **Wallet**<br>See your wallet balance | `GET /wallet` |
+| `wallet:spend` | **Wallet**<br>Pay from your wallet | Only together with `shipment:write`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order` |
+| `rate:read` | **Rates**<br>See your shipping rates and coupons | `POST /shipment/quotations`<br>`GET /shipment/get_coupon_list`<br>`POST /insurance_quotations`<br>`POST /shipment/insurance_quotations`<br>`POST /ondemand/quotation`<br>`GET /ondemand/get_coupon_list` |
+| `shipment:read` | **Shipments**<br>See your shipments, tracking and labels | `POST /shipment/list`<br>`POST /shipment/details`<br>`POST /shipment/tracking_status`<br>`POST /ondemand/list`<br>`POST /ondemand/details` |
+| `shipment:write` | **Shipments**<br>Book and cancel shipments | `POST /shipment/cancel`<br>`POST /ondemand/cancel`<br>Together with `wallet:spend`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order` |
 | `imported_order:read` | **Imported Orders**<br>See the orders this app sent | `POST /imported_orders/tracking`<br>`GET /imported_orders/stores`<br>`POST /imported_orders/list` |
 | `imported_order:write` | **Imported Orders**<br>Add and update orders | `POST /imported_orders/create`<br>`POST /imported_orders/update` |
-| `address_book:read` | **Address book**<br>See your saved receiver addresses | `GET /address/search` |
+| `address_book:read` | **Address book**<br>See your saved receiver addresses | — |
 | `einvoice:write` | **E-invoice**<br>Submit Malaysia e-invoices to LHDN | `POST /einvoice/malaysia/submit`<br>`POST /einvoice/malaysia/verify_access`<br>App-level: see [E-invoice](#scopes-einvoice). |
 
 <h3 id="scopes-reference-data">Reference data</h3>
 
 A token with at least one of the scopes above can also call these. They hold no account data, so they have no line on the consent page.
 
-`GET /courier/list` · `POST /courier/get_courier_dropoff_points` · `POST /shipment/get_courier_dropoff_points` · `POST /courier/get_courier_pickup_points` · `GET /parcel_category/list` · `GET /hscode/list` · `POST /geocoding/search` · `POST /geocoding/reverse` · `GET /exchange_rate`
+`GET /courier/list` · `POST /courier/get_courier_dropoff_points` · `POST /shipment/get_courier_dropoff_points` · `POST /courier/get_courier_pickup_points` · `GET /parcel_category/list` · `GET /hscode/list`
 
 <h3 id="scopes-booking">Booking needs two scopes</h3>
 
@@ -122,12 +122,10 @@ Tokens already issued are not changed: they keep their scopes until they expire,
 A token with scopes from the table above works on one account: the one the user chose when connecting.
 
 - **`POST /shipment/tracking_status`** looks up only that account's AWBs. Another account's AWB answers exactly like an unknown one.
-- **`GET /account/list_accounts`** lists only the accounts the user owns (not ones they are only a member of) where your app is installed.
-- **`POST /account/switch_token`** needs `account:switch`. It works only for an account the user owns where your app is already installed, and it never installs your app. The new token gets your token's scopes, limited to what that account approved.
 
 <h3 id="scopes-einvoice">E-invoice is app-level</h3>
 
-`einvoice:write` lets your app submit Malaysia e-invoices. It is not tied to the account that approved it: the `tin_no` you send decides whose e-invoice is submitted, and that TIN must have added EasyParcel as its intermediary in MyInvois. A token for a sandbox account is refused.
+`einvoice:write` lets your app submit Malaysia e-invoices. It is not tied to the account that approved it: the `tin_no` you send decides whose e-invoice is submitted, and that TIN must have added EasyParcel as its intermediary in MyInvois. On a sandbox account it is refused (HTTP 403, code `SANDBOX_ACCOUNT`), so e-invoice can't be tried in sandbox with chosen permissions.
 
 <h3 id="scopes-webhooks">Webhook: imported_order.fulfilled</h3>
 
