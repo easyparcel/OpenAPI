@@ -16,7 +16,7 @@ A scope is one permission your app holds on a connected EasyParcel account, such
 | Scope | Consent page | Endpoints |
 |---|---|---|
 | `account:info` | **Account**<br>See your account details | `GET /account/get_account_information` |
-| `account:switch` | **Account**<br>Use this app on your other accounts where it is installed | — |
+| `account:switch` | **Account**<br>Use this app on your other accounts where it is installed | No public endpoint |
 | `wallet:balance` | **Wallet**<br>See your wallet balance | `GET /wallet` |
 | `wallet:spend` | **Wallet**<br>Pay from your wallet | Only together with `shipment:write`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order` |
 | `rate:read` | **Rates**<br>See your shipping rates and coupons | `POST /shipment/quotations`<br>`GET /shipment/get_coupon_list`<br>`POST /insurance_quotations`<br>`POST /shipment/insurance_quotations`<br>`POST /ondemand/quotation`<br>`GET /ondemand/get_coupon_list` |
@@ -24,7 +24,7 @@ A scope is one permission your app holds on a connected EasyParcel account, such
 | `shipment:write` | **Shipments**<br>Book and cancel shipments | `POST /shipment/cancel`<br>`POST /ondemand/cancel`<br>Together with `wallet:spend`, to book:<br>`POST /shipment/submit_orders`<br>`POST /ondemand/order` |
 | `imported_order:read` | **Imported Orders**<br>See the orders this app sent | `POST /imported_orders/tracking`<br>`GET /imported_orders/stores`<br>`POST /imported_orders/list` |
 | `imported_order:write` | **Imported Orders**<br>Add and update orders | `POST /imported_orders/create`<br>`POST /imported_orders/update` |
-| `address_book:read` | **Address book**<br>See your saved receiver addresses | — |
+| `address_book:read` | **Address book**<br>See your saved receiver addresses | No public endpoint |
 | `einvoice:write` | **E-invoice**<br>Submit Malaysia e-invoices to LHDN | `POST /einvoice/malaysia/submit`<br>`POST /einvoice/malaysia/verify_access`<br>App-level: see [E-invoice](#scopes-einvoice). |
 
 <h3 id="scopes-reference-data">Reference data</h3>
