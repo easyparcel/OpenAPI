@@ -535,7 +535,34 @@ When authentication fails, you'll receive a response in this format:
 |------------------|-----------------------------------------------------|-----------------------------------------------------|
 | invalid_token    | The Oauth 2.0 access token is invalid or expired                   | Verify your Oauth 2.0 access token and request a new one if needed |
 | missing_token    | No Oauth 2.0 access token was provided in the request              | Ensure Oauth 2.0 access token is included in the request header    |
-| insufficient_scope| The Oauth 2.0 access token doesn't have permission for this action | Request appropriate permissions for your Oauth 2.0 access token    |
+| insufficient_scope| The access token doesn't hold a scope this endpoint needs (HTTP 403) | See [Permission Errors](#reference-permission-errors-2026-12) |
+
+<h2 id="reference-permission-errors-2026-12">Permission Errors</h2>
+
+A token with [scopes](#scopes) that calls an endpoint outside them gets HTTP 403:
+
+```json
+{
+  "status_code": 403,
+  "request_id": "1766563200123.0f6b2c4e-8a1d-4c3e-9b7a-2d5e6f708192",
+  "message": "insufficient_scope",
+  "code": "SCOPE_INSUFFICIENT",
+  "data": "This token needs the shipment:write and wallet:spend scopes"
+}
+```
+
+`data` names the scopes the endpoint needs. Make sure your app has them on its [Permissions](#developer-hub-permissions-2026-12) page, then have the user connect again to get a token that holds them.
+
+A [Full access](#scopes-full-access) token gets the same 403 as before:
+
+```json
+{
+  "status_code": 403,
+  "request_id": "1766563200123.0f6b2c4e-8a1d-4c3e-9b7a-2d5e6f708192",
+  "message": "Unauthorized Access",
+  "data": "Invalid Access Token"
+}
+```
 
 <h2 id="reference-validation-errors-2026-12">Validation Errors</h2>
 

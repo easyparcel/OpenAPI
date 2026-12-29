@@ -26,6 +26,7 @@ To begin using the EasyParcel API, follow the steps below to set up your environ
 - [Register Developer account](#developer-hub)
 - [Create Sandbox account](#sandbox-account)
 - [Oauth](#oauth-authentications)
+- [Scopes](#scopes)
 - [Postman_collections](#postman-collection)
 - [API Endpoint](#api-functions-amp-features)
 - [Webhook](#webhooks)

@@ -125,6 +125,7 @@ To access the API, you need to create an application:
 
    - Application name
    - Redirect URI (for OAuth flows)
+   - Permissions: **Full access**, or **Choose permissions** and tick the [scopes](#scopes) your app needs
 
 
 <p align="center">
@@ -236,6 +237,18 @@ Access tokens are credentials that allow your application to access Easy Parcel'
 </p>
 
 ### Once completed, congratulations! You have create your first app in easyparcel account!
+
+<h2 id="developer-hub-permissions-2026-12">Permissions</h2>
+
+Your app's permissions decide which [scopes](#scopes) its logins get. To change them:
+
+1. Open your app. **Permissions** comes after Basic Information.
+2. Click **Edit**.
+3. Choose **Full access**, or **Choose permissions** and tick the scopes your app needs. Booking needs both `shipment:write` and `wallet:spend`.
+4. Click **Save**. A confirmation shows what the change does for the accounts already connected to your app, and any logins or calls from the last 30 days that would now be refused.
+5. Click **Save permissions**.
+
+An app created before scopes keeps working exactly as before until you save this page once. See [Apps created before scopes](#scopes-existing-apps) and [When you change your app's permissions](#scopes-changing).
 
 ## Get App Client Credentials
 ### Step 3: Get Client credentials

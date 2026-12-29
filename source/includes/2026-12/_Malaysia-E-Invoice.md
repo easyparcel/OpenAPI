@@ -22,6 +22,8 @@ Second, Find the **Malaysia E-Invois** and click the status become **Enable**
 Third, follow the steps provided in the diagram or on your side to complete the setup.   
 <img width="1051" height="500" alt="Screenshot 2026-03-17 at 5 49 18 PM" src="https://github.com/user-attachments/assets/67165885-a283-4aba-9d5c-baaaa58d7aa7" />
 
+**Scope.** An app that chose its permissions needs `einvoice:write` for both endpoints below. It is app-level: it is not tied to the EasyParcel account that approved it, and the `tin_no` you send decides whose e-invoice is submitted. On a sandbox account it is refused (HTTP 403, code `SANDBOX_ACCOUNT`). See [E-invoice is app-level](#scopes-einvoice).
+
 <h2 id="Verify-Malaysia-E-invoice-2026-12">Verify Malaysia E-Invoice Access</h2>
 To verify your MyInvois account access status: if the endpoint returns Invalid, please check the intermediary configured in MyInvois. Run this endpoint and ensure your MyInvois account access status is Valid before submitting an e-Invoice.
 

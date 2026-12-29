@@ -42,7 +42,7 @@ The EasyParcel API uses OAuth 2.0 for authentication. The collection is pre-conf
    - **Access Token URL**: https://api.easyparcel.com/oauth/token
    - **Client ID**: Your EasyParcel client ID
    - **Client Secret**: Your EasyParcel client secret
-   - **Scope**: (leave as is or use specific scopes if provided)
+   - **Scope**: leave empty to get all of your app's permissions, or enter the [scopes](#scopes) you need, separated by spaces
 4. Click **Request Token**
 5. Once you receive the token, click **Use Token**
 
